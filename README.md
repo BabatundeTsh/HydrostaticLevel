@@ -1,10 +1,10 @@
 # HydrostaticLevel
 
-<p align="center">
-  <img src="https://img.shields.io/badge/Arduino-Library-blue.svg" alt="Arduino Library">
-  <img src="https://img.shields.io/badge/version-1.0.0-green.svg" alt="Version 1.0.0">
-  <img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="MIT License">
-</p>
+[![Version](https://img.shields.io/badge/version-1.0.0-blue.svg)](https://github.com/BabatundeTsh/HydrostasticLevel)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+[![Author](https://img.shields.io/badge/author-Babatunde%20Tsh-purple.svg)](https://github.com/BabatundeTsh)
+[![Arduino](https://img.shields.io/badge/Arduino-MEGA%20%7C%20ESP32%20%7C%20STM32%20%7C%20RP2040-teal.svg)](https://www.arduino.cc)
+[![Examples](https://img.shields.io/badge/examples-6-brightgreen.svg)](#-examples)
 
 
 **HydrostaticLevel** is a lightweight Arduino library for interfacing with submersible hydrostatic pressure sensors to measure liquid pressure and determine liquid levels in tanks.
