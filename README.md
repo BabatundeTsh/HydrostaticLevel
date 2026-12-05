@@ -1,173 +1,326 @@
 # HydrostaticLevel
 
-https://img.shields.io/badge/Arduino-Library-blue.svg
-https://img.shields.io/badge/version-1.0.0-green.svg
-https://img.shields.io/badge/license-MIT-blue.svg
+<p align="center">
+  <img src="https://img.shields.io/badge/Arduino-Library-blue.svg" alt="Arduino Library">
+  <img src="https://img.shields.io/badge/version-1.0.0-green.svg" alt="Version 1.0.0">
+  <img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="MIT License">
+</p>
 
-An Arduino library for submersible level pressure sensors that calculates pressure and liquid level in tanks.
+**HydrostaticLevel** is a lightweight Arduino library for interfacing with submersible hydrostatic pressure sensors to measure liquid pressure and determine liquid levels in tanks.
 
-Author
-Babatunde Tsh
-📧 Babatunadg@gmail.com
-🔗 GitHub Repository
+The library provides simple functions for measuring voltage, current, and calculating pressure from 4–20 mA pressure transmitters.
 
-Description
-HydrostaticLevel is a lightweight Arduino library designed for interfacing with submersible pressure sensors used to measure liquid levels in tanks. It provides easy-to-use functions for reading voltage, current, and calculating pressure and liquid level.
+---
 
-Features
-✅ Simple API for pressure sensor readings
+## Author
 
-✅ Supports 4-20mA current loop sensors
+**Babatunde Tsh**
 
-✅ Configurable ADC resolution and reference voltage
+- 📧 Email: Babatunadg@gmail.com
+- 🔗 GitHub: [BabatundeTsh](https://github.com/BabatundeTsh)
+- 📦 Repository: [HydrostaticLevel](https://github.com/BabatundeTsh/HydrostaticLevel)
 
-✅ Adjustable shunt resistor value
+---
 
-✅ Sample averaging for stable readings
+## Features
 
-✅ Reset functionality
+- ✅ Simple API for pressure sensor measurements.
+- ✅ Supports 4–20 mA current-loop pressure sensors.
+- ✅ Configurable ADC resolution and reference voltage.
+- ✅ Adjustable shunt resistor value.
+- ✅ Sample averaging for stable measurements.
+- ✅ Pressure calculation using configurable sensor ranges.
+- ✅ Reset functionality.
 
-Installation
-Arduino IDE (Manual)
-Download the library as a ZIP file from GitHub
+---
 
-In Arduino IDE: Sketch → Include Library → Add .ZIP Library
+## Installation
 
-Select the downloaded ZIP file
+### Arduino IDE (ZIP Installation)
 
-Manual Installation
-Download or clone the repository
+1. Download the library as a ZIP file from the [GitHub repository](https://github.com/BabatundeTsh/HydrostaticLevel).
+2. Open Arduino IDE.
+3. Navigate to **Sketch → Include Library → Add .ZIP Library**.
+4. Select the downloaded ZIP file.
+5. The library is now ready to use.
 
-Copy the hydrostaticLevel folder to your Arduino libraries directory:
+### Manual Installation
 
-Windows: Documents/Arduino/libraries/
+1. Download or clone the repository.
+2. Copy the `hydrostaticLevel` folder into your Arduino libraries directory.
 
-macOS: ~/Documents/Arduino/libraries/
+| Operating System | Library Directory |
+|---|---|
+| Windows | `Documents/Arduino/libraries/` |
+| macOS | `~/Documents/Arduino/libraries/` |
+| Linux | `~/Arduino/libraries/` |
 
-Linux: ~/Arduino/libraries/
+---
 
-Usage
-Basic Example
-cpp
+## Usage
+
+### Basic Example
+
+The following example demonstrates how to initialize a pressure sensor, configure its pressure range, and read voltage, current, and pressure measurements.
+
+```cpp
 #include <hydrostaticLevel.h>
 
-// Create sensor object on analog pin A0 with 10 samples for averaging
+// Create sensor object on analog pin A0
+// Use 10 samples for averaging
 hydrostaticLevel sensor(A0, 10);
 
 void setup() {
-  Serial.begin(9600);
-  
-  // Set pressure range (minPressure, maxPressure) in kPa
-  sensor.setParam(0, 100);
-  
-  // Initialize sensor
-  sensor.begin();
+    Serial.begin(9600);
+
+    // Configure pressure range (minPressure, maxPressure)
+    // Units: kPa
+    sensor.setParam(0, 100);
+
+    // Initialize sensor
+    sensor.begin();
 }
 
 void loop() {
-  float voltage = sensor.readVolt();
-  float current = sensor.readCurr();
-  float pressure = sensor.readPressure();
-  
-  Serial.print("Voltage: ");
-  Serial.print(voltage);
-  Serial.println(" V");
-  
-  Serial.print("Current: ");
-  Serial.print(current);
-  Serial.println(" mA");
-  
-  Serial.print("Pressure: ");
-  Serial.print(pressure);
-  Serial.println(" kPa");
-  
-  Serial.println("------------------------");
-  delay(1000);
+    float voltage  = sensor.readVolt();
+    float current  = sensor.readCurr();
+    float pressure = sensor.readPressure();
+
+    Serial.print("Voltage: ");
+    Serial.print(voltage);
+    Serial.println(" V");
+
+    Serial.print("Current: ");
+    Serial.print(current);
+    Serial.println(" mA");
+
+    Serial.print("Pressure: ");
+    Serial.print(pressure);
+    Serial.println(" kPa");
+
+    Serial.println("------------------------");
+
+    delay(1000);
 }
-API Reference
-Constructor
-cpp
+```
+
+### Example Output
+
+```text
+Voltage: 1.25 V
+Current: 5.00 mA
+Pressure: 6.25 kPa
+------------------------
+Voltage: 2.50 V
+Current: 10.00 mA
+Pressure: 37.50 kPa
+------------------------
+```
+
+*Note: The values above are illustrative examples.*
+
+---
+
+## API Reference
+
+### Constructor
+
+```cpp
 hydrostaticLevel(int pin, int samples);
-Parameter	Type	Description
-pin	int	Analog pin connected to the sensor
-samples	int	Number of samples for averaging
-Methods
-void setParam(float minPress, float maxPress)
-Sets the pressure range for the sensor.
+```
 
-Parameter	Type	Description
-minPress	float	Minimum pressure value (at 4mA)
-maxPress	float	Maximum pressure value (at 20mA)
-void begin()
-Initializes the sensor. Call this in setup().
+Creates a sensor object.
 
-float readVolt()
-Returns the measured voltage in volts.
+| Parameter | Type | Description |
+|---|---|---|
+| `pin` | `int` | Analog pin connected to the sensor signal |
+| `samples` | `int` | Number of samples used for averaging |
 
-float readCurr()
-Returns the measured current in milliamps (mA).
+### Configuration
 
-float readPressure()
-Returns the calculated pressure based on the configured range.
+#### `setParam()`
 
-void reset()
+```cpp
+void setParam(float minPress, float maxPress);
+```
+
+Configures the pressure measurement range of the sensor.
+
+| Parameter | Type | Description |
+|---|---|---|
+| `minPress` | `float` | Minimum pressure at 4 mA |
+| `maxPress` | `float` | Maximum pressure at 20 mA |
+
+**Example:**
+
+```cpp
+sensor.setParam(0, 100);
+```
+
+This configures a sensor with a pressure range of 0–100 kPa.
+
+### Initialization
+
+#### `begin()`
+
+```cpp
+void begin();
+```
+
+Initializes the sensor. Call this function inside `setup()`.
+
+**Example:**
+
+```cpp
+sensor.begin();
+```
+
+### Measurement Functions
+
+| Method | Return Type | Description |
+|---|---|---|
+| `readVolt()` | `float` | Returns measured voltage in volts (V). |
+| `readCurr()` | `float` | Returns measured current in milliamps (mA). |
+| `readPressure()` | `float` | Returns calculated pressure in kPa. |
+
+**Example:**
+
+```cpp
+float voltage  = sensor.readVolt();
+float current  = sensor.readCurr();
+float pressure = sensor.readPressure();
+```
+
+### Reset
+
+#### `reset()`
+
+```cpp
+void reset();
+```
+
 Resets the internal state of the sensor object.
 
-Hardware Setup
-text
-┌─────────────┐         ┌──────────────┐
-│   Arduino   │         │   Pressure   │
-│             │         │    Sensor    │
-│         A0  ├────┬────┤ Signal (+)   │
-│             │    │    │              │
-│        GND  ├────┼────┤ GND (-)      │
-│             │    │    │              │
-│        5V   ├────┼────┤ VCC          │
-└─────────────┘    │    └──────────────┘
-                   │
-              ┌────┴────┐
-              │  Shunt  │
-              │ Resistor│
-              │  (250Ω) │
-              └─────────┘
-Compatibility
-Arduino Board: All architectures (architectures=*)
+**Example:**
 
-Sensor Type: Submersible level pressure sensors (4-20mA output)
+```cpp
+sensor.reset();
+```
 
-Dependencies
-Arduino Core Library (<Arduino.h>)
+---
 
-Version History
-v1.0.0
-Initial release
+## Hardware Setup
 
-Basic pressure and level measurement functionality
+The following diagram illustrates a basic connection between an Arduino board and a 4–20 mA submersible pressure transmitter using a 250 Ω shunt resistor.
 
-Sample averaging support
+```text
+       ┌─────────────────┐
+       │     Arduino    │
+       │                 │
+       │             A0  ├───────┬──────── Signal (+)
+       │                 │       │
+       │            GND  ├───────┼──────── GND (-)
+       │                 │       │
+       │             5V  ├───────┼──────── VCC
+       │                 │       │
+       └─────────────────┘       │
+                                 │
+                           ┌─────┴─────┐
+                           │   Shunt   │
+                           │  Resistor │
+                           │   250 Ω   │
+                           └───────────┘
+```
 
-Contributing
-Contributions are welcome! Please feel free to submit a Pull Request.
+**Important:** The shunt resistor converts the sensor's 4–20 mA output current into a measurable voltage.
 
-Fork the repository
+For a 250 Ω resistor:
 
-Create your feature branch (git checkout -b feature/AmazingFeature)
+- At 4 mA: 1.0 V
+- At 20 mA: 5.0 V
 
-Commit your changes (git commit -m 'Add some AmazingFeature')
+Ensure that the resulting voltage does not exceed the maximum permitted analog input voltage of your Arduino board. Use an appropriate shunt resistance and supply arrangement for your sensor.
 
-Push to the branch (git push origin feature/AmazingFeature)
+---
 
-Open a Pull Request
+## Compatibility
 
-License
-This project is licensed under the MIT License - see the LICENSE file for details.
+| Parameter | Supported Configuration |
+|---|---|
+| Arduino Architecture | All architectures (`architectures=*`) |
+| Sensor Type | Submersible hydrostatic pressure sensors |
+| Output Signal | 4–20 mA |
+| Measurement | Voltage, current and pressure |
 
-Support
-If you encounter any issues or have questions:
+---
 
-Open an issue on GitHub
+## Dependencies
 
-Contact the author: Babatunadg@gmail.com
+- Arduino Core Library: `Arduino.h`
 
-Made with ❤️ by Babatunde Tsh
+No additional external libraries are required.
 
+---
+
+## Version History
+
+### v1.0.0
+
+Initial release.
+
+- Basic pressure measurement functionality.
+- 4–20 mA current-loop sensor support.
+- Configurable pressure range.
+- Sample averaging support.
+- Voltage and current measurement functions.
+- Sensor reset functionality.
+
+---
+
+## Contributing
+
+Contributions are welcome! If you have suggestions, improvements, or bug fixes, feel free to submit a Pull Request.
+
+1. Fork the repository.
+2. Create your feature branch:
+
+   ```bash
+   git checkout -b feature/AmazingFeature
+   ```
+
+3. Commit your changes:
+
+   ```bash
+   git commit -m "Add some AmazingFeature"
+   ```
+
+4. Push to your branch:
+
+   ```bash
+   git push origin feature/AmazingFeature
+   ```
+
+5. Open a Pull Request.
+
+---
+
+## License
+
+This project is licensed under the **MIT License**.
+
+See the [LICENSE](LICENSE) file for details.
+
+---
+
+## Support
+
+If you encounter any issues, have questions, or want to contribute:
+
+- Open an issue on [GitHub](https://github.com/BabatundeTsh/HydrostaticLevel/issues).
+- Contact the author: **Babatunadg@gmail.com**
+
+---
+
+<p align="center">
+  Made with ❤️ by <strong>Babatunde Tsh</strong>
+</p>
