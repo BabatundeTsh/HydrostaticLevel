@@ -1,18 +1,32 @@
 #######################################
-# Datatypes
-#######################################
-PressureSensor         KEYWORD1
-
-
-#######################################
-# Functions
-#######################################
-begin                  KEYWORD2
-readVolt               KEYWORD2
-readCurr               KEYWORD2
-setParam               KEYWORD2
-readPressure           KEYWORD2
-
-
+# Syntax Coloring Map for HydrostaticLevel
 #######################################
 
+#######################################
+# Datatypes (KEYWORD1)
+#######################################
+
+HydrostaticLevel	KEYWORD1
+
+#######################################
+# Methods and Functions (KEYWORD2)
+#######################################
+
+begin	KEYWORD2
+setParam	KEYWORD2
+readVolt	KEYWORD2
+readCurr	KEYWORD2
+readPressure	KEYWORD2
+reset	KEYWORD2
+
+#######################################
+# Constants (LITERAL1)
+#######################################
+
+VERSION_MAJOR	LITERAL1
+VERSION_MINOR	LITERAL1
+VERSION_PATCH	LITERAL1
+VERSION_STRING	LITERAL1
+AU	LITERAL1
+AU_EXPECTED_CRC	LITERAL1
+AU_EXPECTED_LEN	LITERAL1
